@@ -4,8 +4,11 @@ import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react'
   Direction
   - Feel: sunlit, plainspoken, made by hand.
   - Reference world: a Cypriot village workshop's order book (ruled lines,
-    numbered jobs, a rubber stamp), in the colours of a whitewashed church:
-    lime wash, terracotta domes, blue window crosses.
+    numbered jobs, a rubber stamp), in the colours of the Softwavers logo:
+    off-white, slate blue (trident) and sage (the wave).
+  - Colour rules: slate is the accent and the dark band; sage is only for
+    rules, underlines and large numerals (3:1 on the background, too light
+    for small text); body text is a deep slate, never pure black.
   - Signature: a large bilingual serif headline that names the real clients,
     and the work shown as a ruled ledger whose rows open up.
   - Rules: no rounded corners, no shadows. Separation comes from rules (lines)
@@ -26,24 +29,26 @@ const config = defineConfig({
       lineHeight: '1.6',
       fontFeatureSettings: '"kern", "liga"',
     },
-    '::selection': { bg: 'terracotta', color: 'bone' },
+    '::selection': { bg: 'slate', color: 'bone' },
     'a:focus-visible, button:focus-visible': {
       outline: '2px solid',
-      outlineColor: 'sea',
+      outlineColor: 'slate',
       outlineOffset: '3px',
     },
   },
   theme: {
     tokens: {
       colors: {
-        bone: { value: '#F2ECE1' }, // lime-washed wall
-        paper: { value: '#F8F4EC' },
-        ink: { value: '#1D1F22' },
-        muted: { value: '#57524A' },
-        rule: { value: '#CDC2B0' },
-        terracotta: { value: '#B5462A' }, // dome tiles
-        clay: { value: '#E58B66' }, // terracotta, for use on ink
-        sea: { value: '#1F4C86' }, // window crosses
+        // From the logo
+        bone: { value: '#F2F1EC' }, // logo background
+        slate: { value: '#365B6D' }, // trident and wordmark
+        sage: { value: '#6C9286' }, // the wave
+        // Derived from the logo colours
+        paper: { value: '#F8F7F3' },
+        ink: { value: '#1C3140' }, // deep slate, for text
+        muted: { value: '#4E6470' },
+        rule: { value: '#CCD3D2' },
+        foam: { value: '#BFD6CC' }, // light sage, for text on slate
       },
       fonts: {
         heading: { value: "'Noto Serif Display Variable', 'Noto Serif', Georgia, serif" },

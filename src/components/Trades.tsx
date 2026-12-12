@@ -6,7 +6,7 @@ export function Trades() {
   const { t } = useLang()
 
   return (
-    <Box as="section" bg="ink" color="bone" py={{ base: '16', md: '28' }}>
+    <Box as="section" bg="slate" color="bone" py={{ base: '16', md: '28' }}>
       <Frame>
         <Grid templateColumns={{ base: '1fr', lg: 'repeat(12, 1fr)' }} columnGap="8" rowGap="10">
           <Box gridColumn={{ lg: '1 / span 4' }}>
@@ -21,14 +21,14 @@ export function Trades() {
             >
               {t.trades.title}
             </Heading>
-            <Text mt="4" color="rgba(242,236,225,0.72)" maxW="22em">
+            <Text mt="4" color="foam" maxW="22em">
               {t.trades.intro}
             </Text>
           </Box>
 
-          <Box as="ul" gridColumn={{ lg: '6 / span 7' }} listStyleType="none" m="0" p="0" borderTop="1px solid" borderColor="rgba(242,236,225,0.35)">
+          <Box as="ul" gridColumn={{ lg: '6 / span 7' }} listStyleType="none" m="0" p="0" borderTop="1px solid" borderColor="rgba(191,214,204,0.45)">
             {t.trades.items.map((item) => (
-              <Box as="li" key={item.name} py={{ base: '5', md: '7' }} borderBottom="1px solid" borderColor="rgba(242,236,225,0.35)">
+              <Box as="li" key={item.name} py={{ base: '5', md: '7' }} borderBottom="1px solid" borderColor="rgba(191,214,204,0.45)">
                 <Box
                   fontFamily="heading"
                   fontSize="clamp(1.5rem, 2.6vw, 2.375rem)"
@@ -38,7 +38,7 @@ export function Trades() {
                 >
                   {item.name}
                 </Box>
-                <Text mt="2" color="clay" fontSize="1rem">
+                <Text mt="2" color="foam" fontSize="1rem">
                   {item.detail}
                 </Text>
               </Box>

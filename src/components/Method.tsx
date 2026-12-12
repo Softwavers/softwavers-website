@@ -51,7 +51,7 @@ export function Method() {
                   fontStyle="italic"
                   fontSize="clamp(3.5rem, 6vw, 5.5rem)"
                   lineHeight="0.9"
-                  color="terracotta"
+                  color="sage"
                   mb="5"
                 >
                   {i + 1}

@@ -1,4 +1,4 @@
-import { Box, Flex, Grid, Heading, Link, Text } from '@chakra-ui/react'
+import { Box, Flex, Grid, Heading, Image, Link, Text } from '@chakra-ui/react'
 import { useLang } from '../i18n'
 import { site } from '../content'
 import { Frame, Label } from './Frame'
@@ -24,6 +24,9 @@ export function Contact() {
               {t.contact.title}
             </Heading>
           </Box>
+          <Box gridColumn={{ lg: '10 / span 3' }} gridRow={{ lg: '1 / span 2' }} display={{ base: 'none', lg: 'flex' }} justifyContent="flex-end" alignItems="flex-start">
+            <Image src="/brand/mark.png" alt="" h="260px" w="auto" />
+          </Box>
           <Box gridColumn={{ lg: '2 / span 6' }} mt={{ base: '6', md: '10' }}>
             <Text fontSize={{ base: '1.0625rem', md: '1.1875rem' }} maxW="36em">
               {t.contact.body}
@@ -39,13 +42,13 @@ export function Contact() {
               fontStyle="italic"
               fontSize="clamp(1.75rem, 5vw, 4.5rem)"
               lineHeight="1.15"
-              color="terracotta"
+              color="slate"
               wordBreak="break-word"
               textDecoration="underline"
               textDecorationThickness="0.04em"
               textUnderlineOffset="0.16em"
-              textDecorationColor="color-mix(in srgb, currentColor 35%, transparent)"
-              _hover={{ textDecorationColor: 'currentColor' }}
+              textDecorationColor="sage"
+              _hover={{ textDecorationColor: 'slate' }}
             >
               {site.email}
             </Link>

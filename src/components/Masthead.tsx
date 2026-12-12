@@ -1,4 +1,4 @@
-import { Box, Flex, Link, chakra } from '@chakra-ui/react'
+import { Box, Flex, Image, Link, chakra } from '@chakra-ui/react'
 import { useLang } from '../i18n'
 import type { Lang } from '../content'
 import { Frame } from './Frame'
@@ -27,17 +27,9 @@ export function Masthead() {
     <Box as="header" position="sticky" top="0" zIndex="10" bg="bone" borderBottom="1px solid" borderColor="ink">
       <Frame>
         <Flex h="64px" align="center" justify="space-between" gap="6">
-          <Link
-            href="#top"
-            fontFamily="heading"
-            fontSize="1.625rem"
-            fontWeight="500"
-            letterSpacing="-0.01em"
-            color="ink"
-            textDecoration="none"
-            _hover={{ textDecoration: 'none', color: 'terracotta' }}
-          >
-            Softwavers
+          <Link href="#top" display="inline-flex" alignItems="center" gap="3" minH="44px" aria-label="Softwavers">
+            <Image src="/brand/mark.png" alt="" h="40px" w="auto" />
+            <Image src="/brand/wordmark.png" alt="" h={{ base: '15px', md: '17px' }} w="auto" />
           </Link>
 
           <Flex as="nav" align="center" gap={{ base: '3', md: '8' }} aria-label="Main">
@@ -64,7 +56,7 @@ export function Masthead() {
                   fontFamily="mono"
                   fontSize="0.8125rem"
                   fontWeight={lang === l ? '700' : '400'}
-                  color={lang === l ? 'terracotta' : 'muted'}
+                  color={lang === l ? 'slate' : 'muted'}
                   cursor="pointer"
                   _hover={{ color: 'ink' }}
                 >

@@ -101,9 +101,9 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
           cursor="pointer"
           color="ink"
           position="relative"
-          _hover={{ '& .client': { color: 'terracotta' }, '& .mark': { bg: 'terracotta', color: 'bone' } }}
+          _hover={{ '& .client': { color: 'slate' }, '& .mark': { bg: 'slate', borderColor: 'slate', color: 'bone' } }}
         >
-          <Box fontFamily="mono" fontSize={{ base: '0.875rem', md: '1rem' }} color="terracotta" fontWeight="600">
+          <Box fontFamily="mono" fontSize={{ base: '0.875rem', md: '1rem' }} color="slate" fontWeight="600">
             {job.no}
           </Box>
           <Box>
@@ -141,7 +141,7 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
             fontFamily="mono"
             fontSize="1.25rem"
             transition="background 0.2s, color 0.2s"
-            bg={open ? 'ink' : 'transparent'}
+            bg={open ? 'slate' : 'transparent'}
             color={open ? 'bone' : 'ink'}
           >
             <span aria-hidden="true">{open ? '−' : '+'}</span>
@@ -185,7 +185,7 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
               <Box as="ol" listStyleType="none" p="0" m="0" borderTop="1px solid" borderColor="rule">
                 {job.built.map((item, i) => (
                   <Flex as="li" key={item} gap="4" py="2.5" borderBottom="1px solid" borderColor="rule">
-                    <Box as="span" fontFamily="mono" fontSize="0.8125rem" color="terracotta" pt="0.2em" minW="1.5em">
+                    <Box as="span" fontFamily="mono" fontSize="0.8125rem" color="slate" pt="0.2em" minW="1.5em">
                       {String.fromCharCode(97 + i)}.
                     </Box>
                     <span>{item}</span>
@@ -200,7 +200,7 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
                     {job.stack}
                   </Box>
                 </Box>
-                <Text fontFamily="heading" fontStyle="italic" fontSize="1.25rem" color="terracotta" maxW="22em">
+                <Text fontFamily="heading" fontStyle="italic" fontSize="1.25rem" color="slate" maxW="22em">
                   {job.note}
                 </Text>
               </Flex>

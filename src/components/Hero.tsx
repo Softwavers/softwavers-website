@@ -6,13 +6,13 @@ import { Stamp } from './Stamp'
 const clientLink = {
   display: 'inline',
   fontStyle: 'italic',
-  color: 'terracotta',
+  color: 'slate',
   textDecoration: 'underline',
-  textDecorationThickness: '0.045em',
+  textDecorationThickness: '0.06em',
   textUnderlineOffset: '0.14em',
-  textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+  textDecorationColor: 'sage',
   transition: 'text-decoration-color 0.2s',
-  _hover: { textDecorationColor: 'currentColor' },
+  _hover: { textDecorationColor: 'slate' },
 } as const
 
 export function Hero() {
@@ -26,8 +26,8 @@ export function Hero() {
           {/* Words */}
           <Box gridColumn={{ lg: '1 / span 8' }} pt={{ base: '10', md: '16' }} pb={{ base: '20', lg: '20' }}>
             <Flex align="center" gap="3" mb={{ base: '7', md: '10' }}>
-              <Box w="10" h="1px" bg="terracotta" />
-              <Label color="terracotta">{h.kicker}</Label>
+              <Box w="10" h="2px" bg="sage" />
+              <Label color="slate">{h.kicker}</Label>
             </Flex>
 
             <Heading
@@ -78,12 +78,12 @@ export function Hero() {
                     gap="3"
                     minH="52px"
                     px="6"
-                    bg="ink"
+                    bg="slate"
                     color="bone"
                     fontWeight="600"
                     textDecoration="none"
                     transition="background 0.2s"
-                    _hover={{ bg: 'terracotta', textDecoration: 'none' }}
+                    _hover={{ bg: 'ink', textDecoration: 'none' }}
                   >
                     {h.cta}
                     <Box as="span" aria-hidden="true" fontFamily="mono">
