@@ -20,10 +20,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title =
-      lang === 'el'
-        ? 'Softwavers · Λογισμικό για την ενορία, το εργαστήρι και τη γειτονιά'
-        : 'Softwavers · Software for the parish, the workshop and the neighbourhood'
+    document.title = copy[lang].meta.title
     localStorage.setItem(STORAGE_KEY, lang)
   }, [lang])
 

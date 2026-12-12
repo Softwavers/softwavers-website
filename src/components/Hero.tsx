@@ -1,9 +1,9 @@
-import { Box, Flex, Grid, Heading, Image, Link, Text } from '@chakra-ui/react'
+import { Box, Flex, Grid, Heading, Link, Text } from '@chakra-ui/react'
 import { useLang } from '../i18n'
 import { Frame, Label } from './Frame'
 import { Stamp } from './Stamp'
 
-const clientLink = {
+const serviceLink = {
   display: 'inline',
   fontStyle: 'italic',
   color: 'slate',
@@ -24,7 +24,7 @@ export function Hero() {
       <Frame>
         <Grid templateColumns={{ base: '1fr', lg: 'repeat(12, 1fr)' }} columnGap="8">
           {/* Words */}
-          <Box gridColumn={{ lg: '1 / span 8' }} pt={{ base: '10', md: '16' }} pb={{ base: '20', lg: '20' }}>
+          <Box gridColumn={{ lg: '1 / span 8' }} pt={{ base: '10', md: '16' }} pb={{ base: '12', lg: '20' }}>
             <Flex align="center" gap="3" mb={{ base: '7', md: '10' }}>
               <Box w="10" h="2px" bg="sage" />
               <Label color="slate">{h.kicker}</Label>
@@ -40,16 +40,16 @@ export function Hero() {
               css={{ fontStretch: '87.5%', textWrap: 'balance' }}
             >
               {h.before}
-              <Link href="#job-002" {...clientLink}>
-                {h.parish}
+              <Link href="#service-01" {...serviceLink}>
+                {h.websites}
               </Link>
               {h.sep1}
-              <Link href="#job-003" {...clientLink}>
-                {h.candles}
+              <Link href="#service-02" {...serviceLink}>
+                {h.eshops}
               </Link>
               {h.sep2}
-              <Link href="#job-001" {...clientLink}>
-                {h.couple}
+              <Link href="#service-03" {...serviceLink}>
+                {h.apps}
               </Link>
               {h.after}
             </Heading>
@@ -91,7 +91,7 @@ export function Hero() {
                     </Box>
                   </Link>
                   <Link
-                    href="#work"
+                    href="#services"
                     display="inline-flex"
                     alignItems="center"
                     minH="52px"
@@ -109,47 +109,64 @@ export function Hero() {
             </Grid>
           </Box>
 
-          {/* Photograph, bleeding off the right edge */}
+          {/* Slate panel with a blank job ticket, bleeding off the right edge */}
           <Box
             gridColumn={{ lg: '9 / span 4' }}
             position="relative"
+            bg="slate"
             mx={{ base: '-5', md: '-10', lg: '0' }}
             mr={{ lg: '-10', xl: '-16' }}
             borderLeft={{ lg: '1px solid' }}
             borderColor="ink"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            px={{ base: '5', md: '10', lg: '8' }}
+            py={{ base: '14', lg: '16' }}
           >
-            <Box as="figure" position={{ lg: 'absolute' }} inset="0" display="flex" flexDirection="column" m="0">
-              <Image
-                src="/work/sotira-old-church.jpg"
-                alt={h.photoAlt}
-                flex={{ lg: '1' }}
-                w="100%"
-                aspectRatio={{ base: '4 / 3', md: '16 / 9', lg: 'auto' }}
-                minH="0"
-                objectFit="cover"
-                objectPosition="70% 50%"
-                css={{ filter: 'saturate(0.85) contrast(1.02)' }}
-              />
-              <Box as="figcaption" px={{ base: '5', md: '10', lg: '5' }} py="4" borderTop="1px solid" borderColor="ink" bg="paper">
-                <Label color="ink" fontSize="0.75rem" lineHeight="1.5">
-                  {h.caption}
-                </Label>
-              </Box>
-            </Box>
-            <Stamp
-              position="absolute"
-              w={{ base: '112px', md: '148px' }}
-              h={{ base: '112px', md: '148px' }}
-              top={{ base: '-56px', lg: '12%' }}
-              right={{ base: '5', lg: 'auto' }}
-              left={{ lg: '-74px' }}
-              bg="bone"
-              borderRadius="full"
-              css={{ mixBlendMode: 'multiply' }}
-            />
+            <Ticket />
           </Box>
         </Grid>
       </Frame>
+    </Box>
+  )
+}
+
+function Ticket() {
+  const { t } = useLang()
+  const k = t.hero.ticket
+
+  return (
+    <Box
+      position="relative"
+      w="100%"
+      maxW="380px"
+      bg="bone"
+      color="ink"
+      border="1px solid"
+      borderColor="ink"
+      transform={{ lg: 'rotate(-1.5deg)' }}
+    >
+      <Flex justify="space-between" align="baseline" px="5" py="3" borderBottom="2px solid" borderColor="ink">
+        <Box fontFamily="heading" fontSize="1.5rem" lineHeight="1.1" css={{ fontStretch: '87.5%' }}>
+          {k.title}
+        </Box>
+        <Label color="slate">No. ____</Label>
+      </Flex>
+      <Box as="dl" m="0">
+        {k.rows.map((row) => (
+          <Grid key={row.label} templateColumns="6.5rem 1fr" columnGap="3" px="5" py="2.5" borderBottom="1px solid" borderColor="rule">
+            <Label as="dt">{row.label}</Label>
+            <Box as="dd" m="0" fontSize="0.9375rem" fontWeight="500">
+              {row.value}
+            </Box>
+          </Grid>
+        ))}
+      </Box>
+      <Box px="5" py="4" pr="28" fontFamily="heading" fontStyle="italic" fontSize="1.125rem" color="slate">
+        {k.note}
+      </Box>
+      <Stamp position="absolute" w="96px" h="96px" right="10px" bottom="8px" />
     </Box>
   )
 }

@@ -9,189 +9,195 @@ export const site = {
   github: 'https://github.com/Softwavers',
 }
 
-export type Job = {
+export type Service = {
   no: string
-  client: string
-  kind: string
-  years: string
-  stack: string
-  asked: string
-  built: string[]
-  note: string
-  image: { src: string; alt: string; fit: 'cover' | 'contain'; position?: string; bg?: string }
+  name: string
+  forWhom: string
+  summary: string
+  included: string[]
+  tech: string
 }
 
 type Copy = {
-  nav: { work: string; method: string; contact: string; langLabel: string }
+  meta: { title: string }
+  nav: { services: string; method: string; contact: string; langLabel: string }
   hero: {
     kicker: string
     before: string
-    parish: string
+    websites: string
     sep1: string
-    candles: string
+    eshops: string
     sep2: string
-    couple: string
+    apps: string
     after: string
     tail: string
     lede: string
     cta: string
     secondary: string
-    caption: string
-    photoAlt: string
+    ticket: { title: string; rows: { label: string; value: string }[]; note: string }
   }
-  ledger: {
+  services: {
     title: string
     intro: string
-    cols: { no: string; client: string; kind: string; years: string }
-    asked: string
-    built: string
-    stack: string
+    cols: { no: string; service: string; forWhom: string }
+    included: string
+    tech: string
     open: string
     close: string
+    items: Service[]
   }
-  jobs: Job[]
   method: { title: string; steps: { title: string; body: string }[] }
-  trades: { title: string; intro: string; items: { name: string; detail: string }[] }
+  extras: { title: string; intro: string; items: { name: string; body: string; points: string[] }[] }
+  work: { title: string; intro: string; items: { client: string; what: string; years: string }[] }
   contact: { title: string; body: string; emailLabel: string; github: string }
   footer: { place: string }
 }
 
-const yearNow = '2026'
-
 export const copy: Record<Lang, Copy> = {
   el: {
-    nav: { work: 'Δουλειές', method: 'Πώς δουλεύουμε', contact: 'Επικοινωνία', langLabel: 'Γλώσσα' },
+    meta: { title: 'Softwavers · Ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε Κύπρο και Ελλάδα' },
+    nav: { services: 'Υπηρεσίες', method: 'Πώς δουλεύουμε', contact: 'Επικοινωνία', langLabel: 'Γλώσσα' },
     hero: {
       kicker: 'Στούντιο λογισμικού · Κύπρος',
-      before: 'Λογισμικό για ',
-      parish: 'την ενορία',
+      before: 'Φτιάχνουμε ',
+      websites: 'ιστοσελίδες',
       sep1: ', ',
-      candles: 'το εργαστήρι κεριών',
+      eshops: 'e-shop',
       sep2: ' και ',
-      couple: 'το ζευγάρι που παντρεύεται',
-      after: '.',
-      tail: 'Μετά, για τη δική σας δουλειά.',
+      apps: 'εφαρμογές',
+      after: ' για επιχειρήσεις σε Κύπρο και Ελλάδα.',
+      tail: 'Σχεδιασμός, κατασκευή, και φροντίδα μετά την παράδοση.',
       lede:
-        'Η Softwavers είναι ένα μικρό στούντιο λογισμικού στην Κύπρο. Φτιάχνουμε ιστοσελίδες και εφαρμογές για τοπικές επιχειρήσεις και κοινότητες, στα ελληνικά και στα αγγλικά, και τις παραδίδουμε έτσι ώστε να τις κρατάτε εσείς, χωρίς να μας χρειάζεστε για κάθε αλλαγή.',
+        'Η Softwavers είναι στούντιο λογισμικού στην Κύπρο. Σχεδιάζουμε και χτίζουμε ό,τι χρειάζεται η επιχείρησή σας στο διαδίκτυο, στα ελληνικά και στα αγγλικά, και μένουμε δίπλα σας αφού βγει online.',
       cta: 'Πείτε μας τι χρειάζεστε',
-      secondary: 'Δείτε τις δουλειές',
-      caption: 'Αρ. 002 · Ο παλιός ναός της Μεταμορφώσεως, Σωτήρα Αμμοχώστου. Από την ιστοσελίδα της ενορίας.',
-      photoAlt: 'Ο παλιός ναός της Μεταμορφώσεως του Σωτήρος στη Σωτήρα, με το πέτρινο καμπαναριό και τις καμάρες.',
+      secondary: 'Δείτε τις υπηρεσίες',
+      ticket: {
+        title: 'Νέα εργασία',
+        rows: [
+          { label: 'Πελάτης', value: 'Η επιχείρησή σας' },
+          { label: 'Υπηρεσία', value: 'Ιστοσελίδα · e-shop · εφαρμογή' },
+          { label: 'Γλώσσες', value: 'Ελληνικά, αγγλικά' },
+          { label: 'Ξεκινά με', value: 'Ένα email' },
+        ],
+        note: 'Τη συμπληρώνουμε μαζί.',
+      },
     },
-    ledger: {
-      title: 'Βιβλίο εργασιών',
-      intro:
-        'Τρεις δουλειές, με δικά μας λόγια: τι μας ζήτησαν, τι φτιάξαμε και τι διαχειρίζονται μόνοι τους σήμερα.',
-      cols: { no: 'Αρ.', client: 'Πελάτης', kind: 'Τι είναι', years: 'Έτος' },
-      asked: 'Τι ζήτησαν',
-      built: 'Τι φτιάξαμε',
-      stack: 'Με τι',
+    services: {
+      title: 'Τι φτιάχνουμε',
+      intro: 'Τέσσερα είδη δουλειάς. Ανοίξτε το καθένα για να δείτε τι περιλαμβάνει.',
+      cols: { no: 'Αρ.', service: 'Υπηρεσία', forWhom: 'Για ποιον' },
+      included: 'Τι περιλαμβάνει',
+      tech: 'Με τι το χτίζουμε',
       open: 'Άνοιγμα',
       close: 'Κλείσιμο',
+      items: [
+        {
+          no: '01',
+          name: 'Ιστοσελίδες',
+          forWhom: 'Επιχειρήσεις, επαγγελματίες, οργανισμοί',
+          summary:
+            'Μια ιστοσελίδα που λέει καθαρά τι κάνετε, ανοίγει γρήγορα στο κινητό και φέρνει τον επισκέπτη ένα βήμα πιο κοντά στο να σας πάρει τηλέφωνο.',
+          included: [
+            'Σχέδιο στα μέτρα της επιχείρησής σας, όχι έτοιμο θέμα',
+            'Ελληνικά και αγγλικά, αν το χρειάζεστε',
+            'Φόρμα επικοινωνίας, χάρτης, σύνδεση με τα social σας',
+            'Κείμενα και φωτογραφίες τα αλλάζετε μόνοι σας',
+          ],
+          tech: 'React · Astro',
+        },
+        {
+          no: '02',
+          name: 'E-shop',
+          forWhom: 'Μαγαζιά, εργαστήρια, παραγωγοί',
+          summary:
+            'Ένα ηλεκτρονικό κατάστημα για τα προϊόντα σας, με τον τρόπο πληρωμής που σας ταιριάζει: κάρτα online, ή παραγγελία που επιβεβαιώνετε εσείς.',
+          included: [
+            'Κατάλογος με κατηγορίες, φίλτρα και επιλογές (μέγεθος, χρώμα)',
+            'Καλάθι και πληρωμή με κάρτα, ή παραγγελία μέσω email και Instagram',
+            'Σελίδα διαχείρισης για προϊόντα, τιμές και διαθεσιμότητα',
+            'Ελληνικά και αγγλικά',
+          ],
+          tech: 'Astro · React · Stripe',
+        },
+        {
+          no: '03',
+          name: 'Εφαρμογές για κινητά',
+          forWhom: 'Επιχειρήσεις με πελάτες που επιστρέφουν',
+          summary:
+            'Μία εφαρμογή για iOS και Android από έναν κώδικα, ώστε να πληρώνετε μία κατασκευή αντί για δύο.',
+          included: [
+            'Λογαριασμοί χρηστών και σύνδεση',
+            'Συνδρομές και πληρωμές μέσα στην εφαρμογή',
+            'Δημοσίευση στο App Store και στο Google Play',
+            'Έκδοση για τον browser από τον ίδιο κώδικα',
+          ],
+          tech: 'Flutter · Appwrite',
+        },
+        {
+          no: '04',
+          name: 'Εφαρμογές web και συστήματα',
+          forWhom: 'Ομάδες που δουλεύουν ακόμα με Excel και τετράδια',
+          summary:
+            'Εργαλεία για τη δική σας δουλειά: κρατήσεις, παραγγελίες, πελατολόγιο, πάνελ διαχείρισης. Ό,τι σήμερα γίνεται με τηλέφωνα, Excel και χαρτιά.',
+          included: [
+            'Κρατήσεις και ραντεβού',
+            'Πάνελ διαχείρισης με ρόλους για κάθε χρήστη',
+            'Πύλες για συνεργάτες ή πελάτες',
+            'Σύνδεση με τα εργαλεία που ήδη χρησιμοποιείτε',
+          ],
+          tech: 'React · TypeScript · Appwrite',
+        },
+      ],
     },
-    jobs: [
-      {
-        no: '001',
-        client: 'Honeymooners',
-        kind: 'Εφαρμογή για iOS, Android και web',
-        years: '2025–',
-        stack: 'Flutter · Appwrite · Stripe',
-        asked:
-          'Ένα ζευγάρι που ετοιμάζει γάμο κρατά τους καλεσμένους σε μια σημείωση, τον προϋπολογισμό σε άλλη και τα τραπέζια σε χαρτί. Η ιδέα: όλα μαζί, και στα δύο κινητά.',
-        built: [
-          'Λίστα καλεσμένων με απαντήσεις (RSVP) και διατροφικές προτιμήσεις',
-          'Πλάνο τραπεζιών όπου σέρνετε τους καλεσμένους στη θέση τους',
-          'Προϋπολογισμός ανά κατηγορία, λίστες εργασιών, αντίστροφη μέτρηση',
-          'Συνδρομές μέσω Stripe και App Store',
-          'Ξεχωριστή πύλη για επαγγελματίες του γάμου',
-        ],
-        note: 'Ένας κώδικας για iOS, Android, web και υπολογιστή.',
-        image: {
-          src: '/work/honeymooners-rings.png',
-          alt: 'Το σήμα του Honeymooners: δύο βέρες και μια καρδιά.',
-          fit: 'contain',
-          bg: '#FFFFFF',
-        },
-      },
-      {
-        no: '002',
-        client: 'Ενορία Σωτήρας',
-        kind: 'Ιστοσελίδα ενορίας',
-        years: '2025–26',
-        stack: 'React · TypeScript · Vite',
-        asked:
-          'Η Ενορία Μεταμορφώσεως του Σωτήρος στη Σωτήρα Αμμοχώστου ήθελε ένα σπίτι στο διαδίκτυο για τις ανακοινώσεις της και για την ιστορία των εκκλησιών και των ξωκλησιών του χωριού.',
-        built: [
-          'Ανακοινώσεις και νέα της ενορίας',
-          'Μια σελίδα για κάθε ναό και ξωκλήσι, με παλιές και νέες φωτογραφίες',
-          'Επικοινωνία με την ενορία',
-          'Φωτογραφίες σμικρυμένες ώστε η σελίδα να ανοίγει γρήγορα στο κινητό',
-        ],
-        note: 'Ήρεμη, ευανάγνωστη, πρώτα για το κινητό.',
-        image: {
-          src: '/work/sotira-church.jpg',
-          alt: 'Ο ναός της Μεταμορφώσεως του Σωτήρος στη Σωτήρα, με τους δύο κεραμιδένιους τρούλους και τα μπλε σταυρωτά παράθυρα.',
-          fit: 'cover',
-          position: '50% 40%',
-        },
-      },
-      {
-        no: '003',
-        client: 'CreAte by Costa',
-        kind: 'Κατάλογος χειροποίητων κεριών',
-        years: yearNow,
-        stack: 'Astro · GitHub Pages',
-        asked:
-          'Το CreAte by Costa φτιάχνει κεριά στο χέρι και τα πουλά μέσα από το Instagram. Χρειαζόταν έναν κατάλογο για όλη τη συλλογή, χωρίς πληρωμές online και χωρίς μηνιαία συνδρομή.',
-        built: [
-          'Δίγλωσσος κατάλογος, ελληνικά και αγγλικά',
-          'Καλάθι που στέλνει την παραγγελία με μήνυμα στο Instagram ή με email',
-          'Σελίδα διαχείρισης: προϊόντα, τιμές και φωτογραφίες αλλάζουν από το κινητό',
-          'Στατική ιστοσελίδα, χωρίς server και χωρίς κόστος φιλοξενίας',
-        ],
-        note: 'Κάθε παραγγελία επιβεβαιώνεται προσωπικά από το μαγαζί.',
-        image: {
-          src: '/work/costa-shop.jpg',
-          alt: 'Η αρχική σελίδα του CreAte by Costa: «Άναψε μια μικρή στιγμή μαγείας», με εικονογραφήσεις από κεριά.',
-          fit: 'cover',
-          position: '0% 50%',
-        },
-      },
-    ],
     method: {
       title: 'Πώς τρέχει μια δουλειά',
       steps: [
         {
-          title: 'Πρώτα ακούμε',
-          body: 'Μας δείχνετε πώς δουλεύετε σήμερα: το τετράδιο με τις παραγγελίες, τα μηνύματα, τις φωτογραφίες στο κινητό. Ξεκινάμε από εκεί, όχι από ένα έτοιμο πρότυπο.',
+          title: 'Ακούμε',
+          body: 'Μας δείχνετε πώς δουλεύετε σήμερα και τι θέλετε να αλλάξει. Ξεκινάμε από εκεί, όχι από ένα έτοιμο πρότυπο.',
         },
         {
-          title: 'Το βλέπετε νωρίς',
-          body: 'Από νωρίς έχετε μια σελίδα που δουλεύει, στο δικό σας κινητό, όχι εικόνες σε PDF. Τη δοκιμάζετε όπως θα τη δοκιμάσουν οι πελάτες σας.',
+          title: 'Σχεδιάζουμε',
+          body: 'Βλέπετε τις οθόνες πριν γραφτεί κώδικας και τις δοκιμάζετε στο κινητό σας, όσο οι αλλαγές είναι ακόμα εύκολες.',
         },
         {
-          title: 'Την κρατάτε εσείς',
-          body: 'Κείμενα, τιμές και φωτογραφίες τα αλλάζετε μόνοι σας. Μαζί με τη σελίδα παραδίδουμε οδηγίες γραμμένες για ανθρώπους, όχι για προγραμματιστές.',
+          title: 'Χτίζουμε σε στάδια',
+          body: 'Κάθε στάδιο το βλέπετε να δουλεύει. Δεν περιμένετε μήνες για να μάθετε αν βγήκε αυτό που ζητήσατε.',
         },
         {
-          title: 'Λίγα πάγια έξοδα',
-          body: 'Όπου η δουλειά το επιτρέπει, τη στήνουμε ώστε η φιλοξενία να μην κοστίζει τίποτα. Αν κάτι θέλει συνδρομή, το ξέρετε από την πρώτη μέρα.',
+          title: 'Παραδίδουμε και μένουμε',
+          body: 'Παίρνετε οδηγίες γραμμένες για ανθρώπους, όχι για προγραμματιστές. Αν θέλετε, κρατάμε εμείς τη φιλοξενία και τις ενημερώσεις.',
         },
       ],
     },
-    trades: {
-      title: 'Τι μπορούμε να φτιάξουμε για εσάς',
-      intro: 'Τα ίδια εργαλεία, για άλλους ανθρώπους της γειτονιάς.',
+    extras: {
+      title: 'Πέρα από την κατασκευή',
+      intro: 'Μαζί με κάθε υπηρεσία, ή και ξεχωριστά.',
       items: [
-        { name: 'Κατάλογοι για μαγαζιά και εργαστήρια', detail: 'Παραγγελίες από Instagram ή email, χωρίς προμήθειες σε πλατφόρμες.' },
-        { name: 'Ιστοσελίδες για ενορίες, συλλόγους και κοινότητες', detail: 'Ανακοινώσεις, εκδηλώσεις, αρχεία φωτογραφιών.' },
-        { name: 'Εφαρμογές για κινητά', detail: 'iOS και Android από έναν κώδικα, με λογαριασμούς και συνδρομές.' },
-        { name: 'Σελίδες διαχείρισης', detail: 'Για να αλλάζετε προϊόντα και κείμενα χωρίς να μας τηλεφωνείτε.' },
+        {
+          name: 'Σχεδιασμός UI/UX',
+          body: 'Σχεδιάζουμε πώς θα δουλεύει και πώς θα φαίνεται η σελίδα ή η εφαρμογή, πριν από την κατασκευή.',
+          points: ['Δομή και ροές χρήσης', 'Σχέδια οθονών για κινητό και υπολογιστή', 'Πρωτότυπο που δοκιμάζετε'],
+        },
+        {
+          name: 'Φιλοξενία και συντήρηση',
+          body: 'Κρατάμε τη σελίδα ή την εφαρμογή σας online και ενημερωμένη μετά την παράδοση.',
+          points: ['Φιλοξενία και domain', 'Αντίγραφα ασφαλείας και ενημερώσεις', 'Αλλαγές και διορθώσεις όταν τις χρειάζεστε'],
+        },
+      ],
+    },
+    work: {
+      title: 'Πρόσφατες δουλειές',
+      intro: 'Μερικές από τις δουλειές μας.',
+      items: [
+        { client: 'Honeymooners', what: 'Εφαρμογή οργάνωσης γάμου για iOS, Android και web', years: '2025–' },
+        { client: 'Ενορία Σωτήρας', what: 'Ιστοσελίδα ενορίας με νέα και ιστορία των ναών', years: '2025–26' },
+        { client: 'CreAte by Costa', what: 'Δίγλωσσος κατάλογος χειροποίητων κεριών με παραγγελίες', years: '2026' },
       ],
     },
     contact: {
-      title: 'Γράψτε μας για τη δουλειά σας.',
-      body: 'Πείτε μας τι κάνετε, πώς παίρνετε παραγγελίες ή μιλάτε με τον κόσμο σας σήμερα, και τι σας τρώει χρόνο. Απαντάμε εμείς οι ίδιοι, στα ελληνικά ή στα αγγλικά.',
+      title: 'Πείτε μας τι χρειάζεστε.',
+      body: 'Γράψτε μας λίγα λόγια για την επιχείρησή σας και για αυτό που θέλετε να φτιάξουμε. Απαντάμε εμείς οι ίδιοι, στα ελληνικά ή στα αγγλικά.',
       emailLabel: 'Email',
       github: 'Ο κώδικάς μας στο GitHub',
     },
@@ -199,137 +205,148 @@ export const copy: Record<Lang, Copy> = {
   },
 
   en: {
-    nav: { work: 'Work', method: 'How we work', contact: 'Contact', langLabel: 'Language' },
+    meta: { title: 'Softwavers · Websites, e-shops and apps for businesses in Cyprus and Greece' },
+    nav: { services: 'Services', method: 'How we work', contact: 'Contact', langLabel: 'Language' },
     hero: {
       kicker: 'Software studio · Cyprus',
-      before: 'Software for ',
-      parish: 'the parish',
+      before: 'We build ',
+      websites: 'websites',
       sep1: ', ',
-      candles: 'the candle maker',
+      eshops: 'e-shops',
       sep2: ' and ',
-      couple: 'the couple getting married',
-      after: '.',
-      tail: 'Next, for your own trade.',
+      apps: 'apps',
+      after: ' for businesses in Cyprus and Greece.',
+      tail: 'Design, build, and care after launch.',
       lede:
-        'Softwavers is a small software studio in Cyprus. We build websites and apps for local businesses and communities, in Greek and English, and hand them over so you can run them yourself, without calling us for every change.',
+        'Softwavers is a software studio in Cyprus. We design and build what your business needs online, in Greek and English, and we stay with you after it goes live.',
       cta: 'Tell us what you need',
-      secondary: 'See the work',
-      caption: 'No. 002 · The old Church of the Transfiguration, Sotira, Famagusta. From the parish website.',
-      photoAlt: 'The old Church of the Transfiguration of the Saviour in Sotira, with its stone bell tower and arcade.',
+      secondary: 'See our services',
+      ticket: {
+        title: 'New job',
+        rows: [
+          { label: 'Client', value: 'Your business' },
+          { label: 'Service', value: 'Website · e-shop · app' },
+          { label: 'Languages', value: 'Greek, English' },
+          { label: 'Starts with', value: 'One email' },
+        ],
+        note: 'We fill it in together.',
+      },
     },
-    ledger: {
-      title: 'The work book',
-      intro: 'Three jobs in our own words: what they asked for, what we built, and what they run themselves today.',
-      cols: { no: 'No.', client: 'Client', kind: 'What it is', years: 'Year' },
-      asked: 'What they asked for',
-      built: 'What we built',
-      stack: 'Built with',
+    services: {
+      title: 'What we build',
+      intro: 'Four kinds of work. Open each one to see what it includes.',
+      cols: { no: 'No.', service: 'Service', forWhom: 'For' },
+      included: 'What it includes',
+      tech: 'What we build it with',
       open: 'Open',
       close: 'Close',
+      items: [
+        {
+          no: '01',
+          name: 'Websites',
+          forWhom: 'Businesses, professionals, organisations',
+          summary:
+            'A website that says clearly what you do, opens fast on a phone, and brings a visitor one step closer to calling you.',
+          included: [
+            'Designed for your business, not a ready-made theme',
+            'Greek and English, if you need both',
+            'Contact form, map, links to your social accounts',
+            'You change the text and photos yourself',
+          ],
+          tech: 'React · Astro',
+        },
+        {
+          no: '02',
+          name: 'E-shops',
+          forWhom: 'Shops, workshops, producers',
+          summary:
+            'An online shop for your products, with the payment method that suits you: card payments online, or orders you confirm yourself.',
+          included: [
+            'Catalogue with categories, filters and options (size, colour)',
+            'Basket and card payment, or orders by email and Instagram',
+            'An admin page for products, prices and stock',
+            'Greek and English',
+          ],
+          tech: 'Astro · React · Stripe',
+        },
+        {
+          no: '03',
+          name: 'Mobile apps',
+          forWhom: 'Businesses whose customers come back',
+          summary: 'One app for iOS and Android from a single codebase, so you pay for one build instead of two.',
+          included: [
+            'User accounts and sign-in',
+            'Subscriptions and in-app payments',
+            'Publishing to the App Store and Google Play',
+            'A browser version from the same code',
+          ],
+          tech: 'Flutter · Appwrite',
+        },
+        {
+          no: '04',
+          name: 'Web apps and systems',
+          forWhom: 'Teams still running on Excel and notebooks',
+          summary:
+            'Tools for your own work: bookings, orders, customer records, admin panels. Whatever is done today with phone calls, spreadsheets and paper.',
+          included: [
+            'Bookings and appointments',
+            'Admin panels with roles for each user',
+            'Portals for partners or customers',
+            'Connections to the tools you already use',
+          ],
+          tech: 'React · TypeScript · Appwrite',
+        },
+      ],
     },
-    jobs: [
-      {
-        no: '001',
-        client: 'Honeymooners',
-        kind: 'App for iOS, Android and the web',
-        years: '2025–',
-        stack: 'Flutter · Appwrite · Stripe',
-        asked:
-          'A couple planning a wedding keeps the guest list in one note, the budget in another and the seating plan on paper. The idea: all of it in one place, on both their phones.',
-        built: [
-          'Guest list with RSVPs and dietary needs',
-          'A seating plan where you drag guests to their table',
-          'Budget by category, checklists and a countdown',
-          'Subscriptions through Stripe and the App Store',
-          'A separate portal for wedding vendors',
-        ],
-        note: 'One codebase for iOS, Android, the web and desktop.',
-        image: {
-          src: '/work/honeymooners-rings.png',
-          alt: 'The Honeymooners mark: two wedding rings and a heart.',
-          fit: 'contain',
-          bg: '#FFFFFF',
-        },
-      },
-      {
-        no: '002',
-        client: 'Sotira Parish',
-        kind: 'Parish website',
-        years: '2025–26',
-        stack: 'React · TypeScript · Vite',
-        asked:
-          'The Parish of the Transfiguration of the Saviour in Sotira, Famagusta wanted a home online for its announcements, and for the history of the village’s churches and chapels.',
-        built: [
-          'Parish news and announcements',
-          'A page for every church and chapel, with old and new photographs',
-          'Contact details for the parish',
-          'Photos resized so pages open quickly on a phone',
-        ],
-        note: 'Calm, easy to read, phone first.',
-        image: {
-          src: '/work/sotira-church.jpg',
-          alt: 'The Church of the Transfiguration in Sotira, with two terracotta domes and blue cross-shaped windows.',
-          fit: 'cover',
-          position: '50% 40%',
-        },
-      },
-      {
-        no: '003',
-        client: 'CreAte by Costa',
-        kind: 'Catalogue for handmade candles',
-        years: yearNow,
-        stack: 'Astro · GitHub Pages',
-        asked:
-          'CreAte by Costa makes candles by hand and sells them through Instagram. The shop needed a catalogue for the whole collection, with no online payments and no monthly fees.',
-        built: [
-          'A bilingual catalogue, Greek and English',
-          'A basket that sends the order as an Instagram message or an email',
-          'An admin page: products, prices and photos change from a phone',
-          'A static site with no server and no hosting bill',
-        ],
-        note: 'Every order is confirmed personally by the shop.',
-        image: {
-          src: '/work/costa-shop.jpg',
-          alt: 'The CreAte by Costa home page, headed “Light a small moment of magic”, with candle illustrations.',
-          fit: 'cover',
-          position: '0% 50%',
-        },
-      },
-    ],
     method: {
       title: 'How a job runs',
       steps: [
         {
-          title: 'We listen first',
-          body: 'You show us how you work today: the order book, the messages, the photos on your phone. We start from there, not from a template.',
+          title: 'We listen',
+          body: 'You show us how you work today and what you want to change. We start from there, not from a template.',
         },
         {
-          title: 'You see it early',
-          body: 'Early on you get a page that works, on your own phone, not pictures in a PDF. You try it the way your customers will.',
+          title: 'We design',
+          body: 'You see the screens before any code is written, and try them on your phone while changes are still easy.',
         },
         {
-          title: 'You keep it',
-          body: 'You change the text, prices and photos yourself. With the site we hand over instructions written for people, not for programmers.',
+          title: 'We build in stages',
+          body: 'You see every stage working. No waiting months to find out whether it turned out as you asked.',
         },
         {
-          title: 'Small running costs',
-          body: 'Where the job allows it, we set it up so hosting costs nothing. If something needs a subscription, you know on day one.',
+          title: 'We hand over, and stay',
+          body: 'You get instructions written for people, not programmers. If you like, we look after hosting and updates.',
         },
       ],
     },
-    trades: {
-      title: 'What we can make for you',
-      intro: 'The same tools, for other people in the neighbourhood.',
+    extras: {
+      title: 'Beyond the build',
+      intro: 'With any of our services, or on their own.',
       items: [
-        { name: 'Catalogues for shops and workshops', detail: 'Orders by Instagram or email, no platform commission.' },
-        { name: 'Websites for parishes, clubs and communities', detail: 'Announcements, events, photo archives.' },
-        { name: 'Mobile apps', detail: 'iOS and Android from one codebase, with accounts and subscriptions.' },
-        { name: 'Admin pages', detail: 'So you can change products and text without phoning us.' },
+        {
+          name: 'UI/UX design',
+          body: 'We design how your site or app works and how it looks, before it is built.',
+          points: ['Structure and user flows', 'Screen designs for phone and desktop', 'A prototype you can try'],
+        },
+        {
+          name: 'Hosting and maintenance',
+          body: 'We keep your site or app online and up to date after launch.',
+          points: ['Hosting and domain', 'Backups and updates', 'Changes and fixes when you need them'],
+        },
+      ],
+    },
+    work: {
+      title: 'Recent work',
+      intro: 'A few of the things we have built.',
+      items: [
+        { client: 'Honeymooners', what: 'Wedding planning app for iOS, Android and the web', years: '2025–' },
+        { client: 'Sotira Parish', what: 'Parish website with news and the history of its churches', years: '2025–26' },
+        { client: 'CreAte by Costa', what: 'Bilingual catalogue and ordering for handmade candles', years: '2026' },
       ],
     },
     contact: {
-      title: 'Write to us about your work.',
-      body: 'Tell us what you do, how you take orders or keep in touch with your people today, and what eats your time. We answer ourselves, in Greek or English.',
+      title: 'Tell us what you need.',
+      body: 'Write us a few lines about your business and what you would like built. We answer ourselves, in Greek or English.',
       emailLabel: 'Email',
       github: 'Our code on GitHub',
     },

@@ -1,27 +1,28 @@
 import { useEffect, useState } from 'react'
-import { Box, Flex, Grid, Heading, Image, Text, chakra } from '@chakra-ui/react'
+import { Box, Flex, Grid, Heading, Text, chakra } from '@chakra-ui/react'
 import { useLang } from '../i18n'
-import type { Job } from '../content'
+import type { Service } from '../content'
 import { Frame, Label } from './Frame'
 
 const rowColumns = {
-  base: '3.25rem 1fr 2.75rem',
-  md: '5rem minmax(0, 1.25fr) minmax(0, 1fr) 6rem 3rem',
+  base: '2.5rem 1fr 2.75rem',
+  md: '4.5rem minmax(0, 1.3fr) minmax(0, 1fr) 3rem',
 }
 
-function jobFromHash(): string | null {
-  const m = window.location.hash.match(/^#job-(\d{3})$/)
+function serviceFromHash(): string | null {
+  const m = window.location.hash.match(/^#service-(\d{2})$/)
   return m ? m[1] : null
 }
 
-export function Ledger() {
+/** The services as a ruled ledger: one row per service, each opens to show what it includes. */
+export function Services() {
   const { t } = useLang()
-  const [open, setOpen] = useState<string | null>(() => jobFromHash() ?? '001')
+  const [open, setOpen] = useState<string | null>(() => serviceFromHash() ?? '01')
 
-  // Headline links (#job-001 …) open the matching row.
+  // Headline links (#service-01 …) open the matching row.
   useEffect(() => {
     const onHash = () => {
-      const no = jobFromHash()
+      const no = serviceFromHash()
       if (no) setOpen(no)
     }
     window.addEventListener('hashchange', onHash)
@@ -29,7 +30,7 @@ export function Ledger() {
   }, [])
 
   return (
-    <Box id="work" as="section" py={{ base: '16', md: '24' }}>
+    <Box id="services" as="section" py={{ base: '16', md: '24' }}>
       <Frame>
         <Grid templateColumns={{ base: '1fr', lg: 'repeat(12, 1fr)' }} columnGap="8" mb={{ base: '10', md: '14' }} alignItems="end">
           <Heading
@@ -42,10 +43,10 @@ export function Ledger() {
             letterSpacing="-0.02em"
             css={{ fontStretch: '87.5%' }}
           >
-            {t.ledger.title}
+            {t.services.title}
           </Heading>
           <Text gridColumn={{ lg: '8 / span 5' }} mt={{ base: '4', lg: '0' }} color="muted" maxW="34em">
-            {t.ledger.intro}
+            {t.services.intro}
           </Text>
         </Grid>
 
@@ -59,19 +60,18 @@ export function Ledger() {
           py="2"
           aria-hidden="true"
         >
-          <Label>{t.ledger.cols.no}</Label>
-          <Label>{t.ledger.cols.client}</Label>
-          <Label display={{ base: 'none', md: 'block' }}>{t.ledger.cols.kind}</Label>
-          <Label display={{ base: 'none', md: 'block' }}>{t.ledger.cols.years}</Label>
+          <Label>{t.services.cols.no}</Label>
+          <Label>{t.services.cols.service}</Label>
+          <Label display={{ base: 'none', md: 'block' }}>{t.services.cols.forWhom}</Label>
           <span />
         </Grid>
 
-        {t.jobs.map((job) => (
-          <LedgerRow
-            key={job.no}
-            job={job}
-            open={open === job.no}
-            onToggle={() => setOpen((cur) => (cur === job.no ? null : job.no))}
+        {t.services.items.map((service) => (
+          <ServiceRow
+            key={service.no}
+            service={service}
+            open={open === service.no}
+            onToggle={() => setOpen((cur) => (cur === service.no ? null : service.no))}
           />
         ))}
       </Frame>
@@ -79,12 +79,12 @@ export function Ledger() {
   )
 }
 
-function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle: () => void }) {
+function ServiceRow({ service, open, onToggle }: { service: Service; open: boolean; onToggle: () => void }) {
   const { t } = useLang()
-  const panelId = `job-${job.no}-panel`
+  const panelId = `service-${service.no}-panel`
 
   return (
-    <Box id={`job-${job.no}`} borderBottom="1px solid" borderColor="ink" css={{ scrollMarginTop: '80px' }}>
+    <Box id={`service-${service.no}`} borderBottom="1px solid" borderColor="ink" css={{ scrollMarginTop: '80px' }}>
       <h3 style={{ margin: 0 }}>
         <chakra.button
           type="button"
@@ -100,15 +100,14 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
           py={{ base: '5', md: '7' }}
           cursor="pointer"
           color="ink"
-          position="relative"
-          _hover={{ '& .client': { color: 'slate' }, '& .mark': { bg: 'slate', borderColor: 'slate', color: 'bone' } }}
+          _hover={{ '& .name': { color: 'slate' }, '& .mark': { bg: 'slate', borderColor: 'slate', color: 'bone' } }}
         >
           <Box fontFamily="mono" fontSize={{ base: '0.875rem', md: '1rem' }} color="slate" fontWeight="600">
-            {job.no}
+            {service.no}
           </Box>
           <Box>
             <Box
-              className="client"
+              className="name"
               fontFamily="heading"
               fontSize="clamp(1.75rem, 3.6vw, 3.25rem)"
               lineHeight="1.05"
@@ -116,17 +115,14 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
               transition="color 0.2s"
               css={{ fontStretch: '87.5%' }}
             >
-              {job.client}
+              {service.name}
             </Box>
             <Box display={{ base: 'block', md: 'none' }} mt="1" fontSize="0.9375rem" color="muted">
-              {job.kind} · {job.years}
+              {service.forWhom}
             </Box>
           </Box>
-          <Box display={{ base: 'none', md: 'block' }} fontSize="1.0625rem">
-            {job.kind}
-          </Box>
-          <Box display={{ base: 'none', md: 'block' }} fontFamily="mono" fontSize="0.9375rem">
-            {job.years}
+          <Box display={{ base: 'none', md: 'block' }} fontSize="1.0625rem" color="muted">
+            {service.forWhom}
           </Box>
           <Flex
             className="mark"
@@ -137,7 +133,7 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
             w="44px"
             h="44px"
             border="1px solid"
-            borderColor="ink"
+            borderColor={open ? 'slate' : 'ink'}
             fontFamily="mono"
             fontSize="1.25rem"
             transition="background 0.2s, color 0.2s"
@@ -145,45 +141,35 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
             color={open ? 'bone' : 'ink'}
           >
             <span aria-hidden="true">{open ? '−' : '+'}</span>
-            <chakra.span srOnly>{open ? t.ledger.close : t.ledger.open}</chakra.span>
+            <chakra.span srOnly>{open ? t.services.close : t.services.open}</chakra.span>
           </Flex>
         </chakra.button>
       </h3>
 
-      <div className="ledger-body" data-open={open} id={panelId} role="region" aria-label={job.client}>
+      <div className="ledger-body" data-open={open} id={panelId} role="region" aria-label={service.name}>
         <div>
-          <Grid
-            templateColumns={{ base: '1fr', lg: 'repeat(12, 1fr)' }}
-            columnGap="8"
-            rowGap="8"
-            pb={{ base: '10', md: '14' }}
-            pt="2"
-            inert={!open}
-          >
-            <Box gridColumn={{ lg: '2 / span 5' }} bg={job.image.bg ?? 'paper'} border="1px solid" borderColor="ink" alignSelf="start">
-              <Image
-                src={job.image.src}
-                alt={job.image.alt}
-                loading="lazy"
-                w="100%"
-                aspectRatio="4 / 3"
-                objectFit={job.image.fit}
-                objectPosition={job.image.position ?? '50% 50%'}
-                p={job.image.fit === 'contain' ? '10' : '0'}
-              />
+          <Grid templateColumns={{ base: '1fr', lg: 'repeat(12, 1fr)' }} columnGap="8" rowGap="8" pb={{ base: '10', md: '14' }} pt="1" inert={!open}>
+            <Box gridColumn={{ lg: '2 / span 5' }}>
+              <Text
+                fontFamily="heading"
+                fontSize="clamp(1.375rem, 2.1vw, 1.875rem)"
+                lineHeight="1.3"
+                css={{ fontStretch: '87.5%' }}
+              >
+                {service.summary}
+              </Text>
+              <Label mt="8" mb="1">
+                {t.services.tech}
+              </Label>
+              <Box fontFamily="mono" fontSize="0.9375rem">
+                {service.tech}
+              </Box>
             </Box>
 
             <Box gridColumn={{ lg: '8 / span 5' }}>
-              <Label mb="2">{t.ledger.asked}</Label>
-              <Text fontSize={{ base: '1.0625rem', md: '1.1875rem' }} lineHeight="1.55">
-                {job.asked}
-              </Text>
-
-              <Label mt="8" mb="2">
-                {t.ledger.built}
-              </Label>
+              <Label mb="2">{t.services.included}</Label>
               <Box as="ol" listStyleType="none" p="0" m="0" borderTop="1px solid" borderColor="rule">
-                {job.built.map((item, i) => (
+                {service.included.map((item, i) => (
                   <Flex as="li" key={item} gap="4" py="2.5" borderBottom="1px solid" borderColor="rule">
                     <Box as="span" fontFamily="mono" fontSize="0.8125rem" color="slate" pt="0.2em" minW="1.5em">
                       {String.fromCharCode(97 + i)}.
@@ -192,18 +178,6 @@ function LedgerRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle:
                   </Flex>
                 ))}
               </Box>
-
-              <Flex mt="8" gap="8" wrap="wrap" align="baseline" justify="space-between">
-                <Box>
-                  <Label mb="1">{t.ledger.stack}</Label>
-                  <Box fontFamily="mono" fontSize="0.9375rem">
-                    {job.stack}
-                  </Box>
-                </Box>
-                <Text fontFamily="heading" fontStyle="italic" fontSize="1.25rem" color="slate" maxW="22em">
-                  {job.note}
-                </Text>
-              </Flex>
             </Box>
           </Grid>
         </div>

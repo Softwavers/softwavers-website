@@ -9,8 +9,9 @@ import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react'
   - Colour rules: slate is the accent and the dark band; sage is only for
     rules, underlines and large numerals (3:1 on the background, too light
     for small text); body text is a deep slate, never pure black.
-  - Signature: a large bilingual serif headline that names the real clients,
-    and the work shown as a ruled ledger whose rows open up.
+  - Signature: a large serif headline whose service words link to a ruled
+    services ledger whose rows open up, and a blank "new job" ticket with a
+    rubber stamp in the hero.
   - Rules: no rounded corners, no shadows. Separation comes from rules (lines)
     and colour blocks.
 */

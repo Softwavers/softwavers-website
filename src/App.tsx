@@ -1,9 +1,10 @@
 import { Box } from '@chakra-ui/react'
 import { Masthead } from './components/Masthead'
 import { Hero } from './components/Hero'
-import { Ledger } from './components/Ledger'
+import { Services } from './components/Services'
 import { Method } from './components/Method'
-import { Trades } from './components/Trades'
+import { Extras } from './components/Extras'
+import { Work } from './components/Work'
 import { Contact } from './components/Contact'
 
 export default function App() {
@@ -12,9 +13,10 @@ export default function App() {
       <Masthead />
       <Box as="main">
         <Hero />
-        <Ledger />
+        <Services />
         <Method />
-        <Trades />
+        <Extras />
+        <Work />
         <Contact />
       </Box>
     </Box>

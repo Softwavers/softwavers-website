@@ -33,8 +33,8 @@ export function Masthead() {
           </Link>
 
           <Flex as="nav" align="center" gap={{ base: '3', md: '8' }} aria-label="Main">
-            <Link href="#work" {...navLink} display={{ base: 'none', md: 'inline-flex' }}>
-              {t.nav.work}
+            <Link href="#services" {...navLink} display={{ base: 'none', md: 'inline-flex' }}>
+              {t.nav.services}
             </Link>
             <Link href="#method" {...navLink} display={{ base: 'none', md: 'inline-flex' }}>
               {t.nav.method}
