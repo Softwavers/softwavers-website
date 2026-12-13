@@ -17,7 +17,7 @@ export function Label(props: BoxProps) {
   return (
     <Box
       fontFamily="mono"
-      fontSize="0.8125rem"
+      fontSize="1rem"
       letterSpacing="0.02em"
       fontWeight="500"
       color="muted"
