@@ -1,43 +1,15 @@
-/* The one moving idea: the stamp turns with the scroll, like it is being pressed. */
-@keyframes stamp-turn {
-  from { transform: rotate(-14deg); }
-  to { transform: rotate(346deg); }
-}
-
-.stamp svg {
-  transform: rotate(-14deg);
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .stamp svg {
-      animation: stamp-turn linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-
-/* Ledger rows open with a height transition (grid 0fr → 1fr). */
-.ledger-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.ledger-body[data-open='true'] {
-  grid-template-rows: 1fr;
-}
-.ledger-body > div {
-  overflow: hidden;
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
+html {
+    scroll-behavior: smooth;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

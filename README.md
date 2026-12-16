@@ -1,15 +1,25 @@
 # Softwavers website
 
-Bilingual (Greek / English) site for the Softwavers studio. React + Vite + Chakra UI v3.
+Responsive bilingual website for Softwavers Software Workshop Ltd., built with React 19, TypeScript, Vite, and Chakra UI v3. Includes Greek/English content, light/dark appearance, services, process, selected work, and contact information.
+
+## Commands
 
 ```bash
 npm install
-npm run dev      # local preview
-npm run build    # production files in dist/
+npm run dev      # local development server
+npm run build    # type-check and build to dist/
+npm run preview  # preview the production build
 ```
 
-- **All text** lives in `src/content.ts`, once in `el` and once in `en`. Edit both.
-- **Email address**: `site.email` in `src/content.ts` is a placeholder (`hello@softwavers.example`). Replace it before publishing.
-- **Brand**: colours come from the logo: off-white `#F2F1EC`, slate `#365B6D`, sage `#6C9286`. Logo files (mark, wordmark, favicon, full logo) are in `public/brand/`.
-- **Theme** (colours, fonts, zero radius) is in `src/theme.ts`; the stamp rotation and the services ledger open/close transition are in `src/global.css`.
-- Language: Greek by default for Greek browsers, English otherwise; the choice is remembered. `?lang=el` or `?lang=en` forces one.
+## Structure
+
+- `src/App.tsx` assembles the page sections.
+- `src/sections/` contains the hero, services, process, support, work, and contact sections.
+- `src/components/layout/` contains the shared site header and footer; `src/components/ui/` contains reusable layout and interface elements.
+- `src/content/` contains typed Greek and English copy (`el.ts`, `en.ts`) plus shared content types. Update both language files when editing visible copy.
+- `src/config/site.ts` centralizes site identity, brand asset paths, email, and section navigation.
+- `src/providers/` manages language and color-mode state. Language follows a `?lang=el` or `?lang=en` override, saved preference, then browser language. Theme preference is managed with `next-themes` and can be changed from the header.
+- `src/theme/index.ts` defines shared Chakra color tokens, semantic light/dark colors, fonts, and text styles. `src/global.css` holds the stamp animation and reduced-motion behavior.
+- `public/brand/` contains the logo assets.
+
+The site uses the existing brand palette and typography, with responsive Chakra layouts and reusable `Container` and `SectionHeading` components for consistent sizing and hierarchy.
