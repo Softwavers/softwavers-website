@@ -10,6 +10,7 @@ export type Service = {
 
 export type Copy = {
   meta: { title: string }
+  notFound: { code: string; title: string; body: string; home: string }
   nav: { services: string; method: string; contact: string; langLabel: string; themeLabel: string }
   hero: {
     kicker: string

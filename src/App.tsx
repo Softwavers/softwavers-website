@@ -7,8 +7,11 @@ import { HeroSection } from "./sections/HeroSection";
 import { MethodSection } from "./sections/MethodSection";
 import { ServicesSection } from "./sections/ServicesSection";
 import { WorkSection } from "./sections/WorkSection";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 export default function App() {
+  if (window.location.pathname !== "/") return <NotFoundPage />;
+
   return (
     <Box minH="100vh" bg="page" color="text">
       <SiteHeader />

@@ -2,9 +2,15 @@ import type { Copy } from './/types'
 
 export const en: Copy = {
   meta: { title: 'Softwavers · Websites, e-shops and apps for businesses in Cyprus and Greece' },
+  notFound: {
+    code: '404',
+    title: 'This page does not exist.',
+    body: 'The link may be outdated, or the page may have moved.',
+    home: 'Back to home',
+  },
   nav: { services: 'What we build', method: 'How we work', contact: 'Contact', langLabel: 'Language', themeLabel: 'Toggle light and dark theme' },
   hero: {
-    kicker: 'Softwavers Software Workshop Ltd.',
+    kicker: 'Softwavers Software Workshop',
     before: 'Building & assembling ',
     websites: 'software',
     tail: 'We solve problems you didn’t know you had.',
