@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ChakraProvider } from "@chakra-ui/react";
-import "@fontsource-variable/piazzolla/index.css";
-import "@fontsource-variable/piazzolla/wght-italic.css";
+import "@fontsource-variable/ibm-plex-sans/index.css";
+import "@fontsource-variable/ibm-plex-sans/wght-italic.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
 
 import "./global.css";
 import { system } from "./theme";

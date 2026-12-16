@@ -38,8 +38,8 @@ const config = defineConfig({
         foam: { value: '#BFD6CC' },
       },
       fonts: {
-        heading: { value: "'Piazzolla Variable', Georgia, serif" },
-        body: { value: "'Piazzolla Variable', Georgia, serif" },
+        heading: { value: "'IBM Plex Sans Variable', Arial, sans-serif" },
+        body: { value: "'IBM Plex Sans Variable', Arial, sans-serif" },
         mono: { value: "'JetBrains Mono Variable', monospace" },
       },
     },
