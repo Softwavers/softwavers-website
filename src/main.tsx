@@ -1,10 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ChakraProvider } from "@chakra-ui/react";
-import "@fontsource-variable/noto-serif-display/wdth.css";
-import "@fontsource-variable/noto-serif-display/wdth-italic.css";
-import "@fontsource-variable/commissioner/index.css";
-import "@fontsource-variable/jetbrains-mono/index.css";
+import "@fontsource-variable/piazzolla/index.css";
+import "@fontsource-variable/piazzolla/wght-italic.css";
+
 import "./global.css";
 import { system } from "./theme";
 import { ColorModeProvider } from "./providers/ColorModeProvider";

@@ -38,8 +38,8 @@ const config = defineConfig({
         foam: { value: '#BFD6CC' },
       },
       fonts: {
-        heading: { value: "'Noto Serif Display Variable', Georgia, serif" },
-        body: { value: "'Commissioner Variable', Arial, sans-serif" },
+        heading: { value: "'Piazzolla Variable', Georgia, serif" },
+        body: { value: "'Piazzolla Variable', Georgia, serif" },
         mono: { value: "'JetBrains Mono Variable', monospace" },
       },
     },
